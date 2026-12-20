@@ -1,53 +1,30 @@
-# TP : Jenkins Pipeline
+# Intégration de Slack dans Jenkins
 
-**Étudiant :** Karim El Ouahabi  
-**Date :** 5 décembre 2026
+**Karim El Ouahabi** · `SlackPipeLine-ElOuahabiKarim` · 20 décembre 2026
 
-Application Java de calcul avec Maven et tests JUnit. Jenkins est exécuté dans Docker et accessible localement sur le port 8083.
+Le build Jenkins **n° 2** a compilé la calculatrice Java, exécuté les deux tests JUnit et archivé `calculator-1.0.0.jar`. Les notifications de début et de fin ont reçu une réponse HTTP 200 **sur un récepteur local**. La livraison dans un canal Slack reste à vérifier.
 
-## Exécution locale
+[Rapport](rapport.md) · [Jenkinsfile](Jenkinsfile) · [Script de notification](ci/notify.py)
 
-```bash
-mvn clean verify
-```
+## Reproduire le build
 
-## Configuration
+1. Préparer un agent avec Git, un JDK 21, Maven 3 et Python 3 (`python` sous Windows, `python3` sous Linux). Déclarer Maven sous le nom `Maven3` dans Jenkins.
+2. Installer les extensions Pipeline déclaratif, Git, JUnit et Credentials Binding.
+3. Créer un job **Pipeline** et choisir **Pipeline script from SCM** avec Git. Utiliser le dépôt `https://github.com/KarimElOuahabi/TPPipeLine-ElOuahabiKarim.git`, la branche `*/SlackPipeLine-ElOuahabiKarim` et le chemin `Jenkinsfile`.
+4. Lancer le job avec `SLACK_LIVE` désactivé pour le test local. Pour vérifier uniquement le projet Java hors Jenkins, exécuter `mvn clean verify`.
 
-Maven : `Maven3`. Le fichier `Jenkinsfile` se trouve à la racine du dépôt. Le job Pipeline utilise Git comme SCM et cible `*/main`.
-Le webhook GitHub utilise le chemin `/github-webhook/` via ngrok.
+## Activer l’envoi dans Slack
 
-## Captures d’exécution
+Dans l’application Slack du groupe, activer **Incoming Webhooks** et associer un webhook au canal destinataire. Enregistrer son URL dans Jenkins sous forme de **Secret text** avec l’identifiant `slack-webhook`. Limiter ce secret au job de confiance et ne jamais le déposer dans Git.
 
-### Conteneur Jenkins existant dans Docker Desktop (avant démarrage).
+Relancer avec **Build with Parameters** et cocher `SLACK_LIVE`. Vérifier dans le canal que les deux messages portent le même numéro de build et que le lien ouvre la bonne exécution.
 
-![docker](captures/docker.png)
+## Captures du build n° 2
 
-### Plugins GitHub installés et activés.
+La page de résultat indique la branche, la révision testée, le fichier JAR et le bilan des tests.
 
-![plugins](captures/plugins.png)
+![Résultat Jenkins du build 2](captures/slack-build.png)
 
-### Deux requêtes POST reçues avec une réponse HTTP 200 ; l’écran ne distingue pas les dépôts.
+La console indique le mode local, la réponse du récepteur et le statut final de Jenkins.
 
-![ngrok](captures/ngrok.png)
-
-### Premier build réussi : toutes les étapes sont vertes.
-
-![pipeline-initial](captures/pipeline-initial.png)
-
-### Console du build #1 : Finished: SUCCESS.
-
-![console](captures/console.png)
-
-### Build #2 en cours de compilation.
-
-![build-2](captures/build-2.png)
-
-### Deux builds réussis, résultats des tests et fichier JAR archivé.
-
-![pipeline](captures/pipeline.png)
-
-### Livraison initiale de type ping réussie sur GitHub.
-
-![webhook](captures/webhook.png)
-
-[Consulter le rapport](rapport.md).
+![Réponse HTTP 200 du récepteur local et succès de Jenkins](captures/slack-console.png)
