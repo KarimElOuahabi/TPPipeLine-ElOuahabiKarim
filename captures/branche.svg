@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="44" viewBox="0 0 284 44" role="img" aria-label="Ouvrir la branche sur GitHub">
+  <rect x=".5" y=".5" width="283" height="43" rx="9" fill="#176739" stroke="#12522e"/>
+  <g stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="19" cy="14" r="2.5"/><circle cx="19" cy="30" r="2.5"/><circle cx="31" cy="15" r="2.5"/>
+    <path d="M19 17v10m12-9c0 7-12 3-12 9M252 22h15m-6-6 6 6-6 6"/>
+  </g>
+  <text x="142" y="27" fill="white" font-family="Arial, sans-serif" font-weight="bold" font-size="14" text-anchor="middle">Ouvrir la branche sur GitHub</text>
+</svg>

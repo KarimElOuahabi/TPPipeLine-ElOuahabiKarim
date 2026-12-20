@@ -1,53 +1,29 @@
-# TP : Jenkins Pipeline
+# Analyse SAST avec Jenkins et SonarQube
 
-**Étudiant :** Karim El Ouahabi  
-**Date :** 5 décembre 2026
+**Karim El Ouahabi** · `SonarQubePipeLine-ElOuahabiKarim`
 
-Application Java de calcul avec Maven et tests JUnit. Jenkins est exécuté dans Docker et accessible localement sur le port 8083.
+[Rapport](rapport.md) · [Pipeline Jenkins](Jenkinsfile) · [Docker Compose](compose.yaml) · [Cas pédagogiques](src/main/java/ma/tp/AtelierSast.java)
+
+Le projet reprend la calculatrice Java et ajoute un atelier de revue de code. Les méthodes fragiles servent uniquement à l’analyse statique. Aucune application web ni base de données métier ne démarre pendant les tests.
 
 ## Exécution locale
 
-```bash
-mvn clean verify
+Prérequis sur la même machine que l’agent Jenkins : Docker, Git, JDK 21 et Maven 3.
+
+```sh
+docker compose up -d
+docker compose ps
+mvn -B clean verify
 ```
 
-## Configuration
+Ouvrir [SonarQube](http://127.0.0.1:19000), terminer la première connexion et créer le projet local `SonarQubePipeLine-ElOuahabiKarim`. Générer un jeton d’analyse limité à ce projet.
 
-Maven : `Maven3`. Le fichier `Jenkinsfile` se trouve à la racine du dépôt. Le job Pipeline utilise Git comme SCM et cible `*/main`.
-Le webhook GitHub utilise le chemin `/github-webhook/` via ngrok.
+## Configuration Jenkins
 
-## Captures d’exécution
+1. Installer les extensions Pipeline, Git, JUnit et Credentials Binding. Déclarer Maven sous le nom `Maven3`.
+2. Enregistrer le jeton comme **Secret text** sous l’identifiant `sonar-tp-token` dans le magasin d’identifiants du job de confiance.
+3. Créer un job **Pipeline script from SCM** avec Git et le dépôt `https://github.com/KarimElOuahabi/TPPipeLine-ElOuahabiKarim.git`. Choisir `*/SonarQubePipeLine-ElOuahabiKarim` et le chemin `Jenkinsfile`.
+4. Lancer le build. L’agent doit pouvoir joindre le port 19000 de la machine hôte. Pour un agent distant ou conteneurisé, adapter `SONAR_HOST_URL`.
+5. Consulter les résultats JUnit et le JAR dans Jenkins, puis **Issues** et **Security Hotspots** dans SonarQube. Le scanner attend la décision de la Quality Gate pendant cinq minutes au maximum. Une décision négative fait échouer le pipeline.
 
-### Conteneur Jenkins existant dans Docker Desktop (avant démarrage).
-
-![docker](captures/docker.png)
-
-### Plugins GitHub installés et activés.
-
-![plugins](captures/plugins.png)
-
-### Deux requêtes POST reçues avec une réponse HTTP 200 ; l’écran ne distingue pas les dépôts.
-
-![ngrok](captures/ngrok.png)
-
-### Premier build réussi : toutes les étapes sont vertes.
-
-![pipeline-initial](captures/pipeline-initial.png)
-
-### Console du build #1 : Finished: SUCCESS.
-
-![console](captures/console.png)
-
-### Build #2 en cours de compilation.
-
-![build-2](captures/build-2.png)
-
-### Deux builds réussis, résultats des tests et fichier JAR archivé.
-
-![pipeline](captures/pipeline.png)
-
-### Livraison initiale de type ping réussie sur GitHub.
-
-![webhook](captures/webhook.png)
-
-[Consulter le rapport](rapport.md).
+Après le TP, `docker compose down` arrête les services lancés avec Compose en conservant les volumes.
