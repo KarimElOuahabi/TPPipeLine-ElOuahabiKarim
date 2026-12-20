@@ -1,3 +1,5 @@
+[![Ouvrir la branche sur GitHub](captures/branche.svg)](https://github.com/KarimElOuahabi/TPPipeLine-ElOuahabiKarim/tree/SlackPipeLine-ElOuahabiKarim)
+
 # Rapport de TP — Intégration Slack
 
 **Karim El Ouahabi** · 20 décembre 2026
