@@ -2,7 +2,7 @@
 
 **Karim El Ouahabi** · `SlackPipeLine-ElOuahabiKarim` · 20 décembre 2026
 
-Le build Jenkins **n° 2** a compilé la calculatrice Java, exécuté les deux tests JUnit et archivé `calculator-1.0.0.jar`. Les notifications de début et de fin ont reçu une réponse HTTP 200 **sur un récepteur local**. La livraison dans un canal Slack reste à vérifier.
+Le build Jenkins **n° 3** a réussi en **41 secondes**. Les deux tests JUnit ont réussi et Jenkins a archivé `calculator-1.0.0.jar`. L’application **Jenkins TP** a publié les messages `STARTED` et `SUCCESS` dans **Karim DevOps → #new-channel**.
 
 [Rapport](rapport.md) · [Jenkinsfile](Jenkinsfile) · [Script de notification](ci/notify.py)
 
@@ -19,12 +19,22 @@ Dans l’application Slack du groupe, activer **Incoming Webhooks** et associer 
 
 Relancer avec **Build with Parameters** et cocher `SLACK_LIVE`. Vérifier dans le canal que les deux messages portent le même numéro de build et que le lien ouvre la bonne exécution.
 
-## Captures du build n° 2
+## Captures du build n° 3
 
-La page de résultat indique la branche, la révision testée, le fichier JAR et le bilan des tests.
+### 1. Réception dans Slack
 
-![Résultat Jenkins du build 2](captures/slack-build.png)
+Les deux messages de Jenkins TP indiquent le même job et le même numéro de build. Le lien vers Jenkins utilise l’adresse locale de la machine de démonstration et fonctionne lorsque le serveur y est démarré.
 
-La console indique le mode local, la réponse du récepteur et le statut final de Jenkins.
+![Messages STARTED et SUCCESS dans new-channel](captures/slack-live.jpg)
 
-![Réponse HTTP 200 du récepteur local et succès de Jenkins](captures/slack-console.png)
+### 2. Tests et archivage
+
+La page de résultat identifie la branche, la révision `a3891a7`, le JAR et le bilan des tests.
+
+![Build Jenkins numéro 3 réussi](captures/slack-build3.jpg)
+
+### 3. Confirmation HTTP
+
+Le script s’exécute avec `--live`. Slack répond `HTTP 200 ok` et Jenkins termine avec le statut `SUCCESS`.
+
+![Confirmation de Slack dans la console Jenkins](captures/slack-console3.jpg)

@@ -1,7 +1,8 @@
 # Rapport de TP — Intégration Slack
 
-**Karim El Ouahabi** · 20 décembre 2026  
-Branche `SlackPipeLine-ElOuahabiKarim` · Révision testée `93a02b2`
+**Karim El Ouahabi** · 20 décembre 2026
+
+Branche `SlackPipeLine-ElOuahabiKarim` · Révision testée `a3891a7`
 
 ## Objectif
 
@@ -15,18 +16,19 @@ Le script envoie une requête HTTP POST avec un objet JSON contenant le champ `t
 
 ## Résultats observés
 
-Le premier essai s’est arrêté avant la compilation à cause d’une variable de configuration Git vide. Après correction dans l’environnement du processus Jenkins, le build n° 2 a récupéré la branche GitHub et s’est terminé en 45 secondes.
+Le build n° 2 a validé le format JSON avec un récepteur local. Pour le build n° 3, l’application **Jenkins TP** a été installée dans **Karim DevOps** avec la seule autorisation `incoming-webhook`. Le webhook associé à **#new-channel** a été enregistré dans Jenkins sous l’identifiant `slack-webhook`. Le paramètre `SLACK_LIVE` a été activé pour cette exécution.
 
-| Contrôle | Résultat du build n° 2 |
+| Contrôle | Résultat du build n° 3 |
 | --- | --- |
-| Notification initiale | `STARTED` · HTTP 200, réponse `ok` en local |
+| Notification de début | `STARTED` reçu dans Slack, HTTP 200 |
 | Compilation | Réussie, cible Java 11 |
 | Tests JUnit | 2 exécutés, 0 échec, 0 erreur, 0 ignoré |
 | Archivage | `calculator-1.0.0.jar` |
-| Notification finale | `SUCCESS` · HTTP 200, réponse `ok` en local |
+| Notification finale | `SUCCESS` reçu dans Slack, HTTP 200 |
+| Durée totale | 41 secondes |
 
-## Portée de la validation
+## Conclusion
 
-Le récepteur temporaire écoute uniquement sur `127.0.0.1`. Il vérifie le chemin, le type de contenu et le JSON reçu avant de répondre. Cet essai valide les appels HTTP du pipeline. En l’absence de canal et de webhook Slack, l’authentification et la réception des messages dans Slack restent à tester.
+Les deux messages visibles dans le canal correspondent au build n° 3 de la branche demandée. La console confirme que Slack a accepté la notification finale. Le lien intégré aux messages pointe vers l’instance Jenkins locale. Pour le rendre accessible à une équipe distante, il faudrait configurer une adresse Jenkins accessible à cette équipe.
 
-[Consulter les captures et la procédure d’activation](README.md)
+[Consulter les trois captures et la procédure de reproduction](README.md)
