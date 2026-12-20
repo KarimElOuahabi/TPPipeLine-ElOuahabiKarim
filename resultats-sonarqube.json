@@ -1,0 +1,71 @@
+{
+  "project": "SonarQubePipeLine-ElOuahabiKarim",
+  "version": "26.12.0.136340",
+  "analysis": {
+    "key": "fa9e0080-bb25-42b1-bcab-4c66a5790de5",
+    "date": "2026-12-20T19:12:04+00:00",
+    "revision": "00f82c68667a4d0193810796113cb1d7231ec694"
+  },
+  "task": {
+    "id": "98e15d46-7bd8-4bf2-a894-9e82fc5acc41",
+    "status": "SUCCESS",
+    "executionTimeMs": 5785
+  },
+  "qualityGate": {
+    "status": "OK",
+    "conditions": []
+  },
+  "metrics": [
+    {
+      "metric": "alert_status",
+      "value": "OK"
+    },
+    {
+      "metric": "bugs",
+      "value": "2"
+    },
+    {
+      "metric": "code_smells",
+      "value": "0"
+    },
+    {
+      "metric": "ncloc",
+      "value": "51"
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "1"
+    },
+    {
+      "metric": "security_hotspots",
+      "value": "0"
+    }
+  ],
+  "issues": [
+    {
+      "rule": "java:S2077",
+      "component": "SonarQubePipeLine-ElOuahabiKarim:src/main/java/ma/tp/AtelierSast.java",
+      "line": 17,
+      "message": "Make sure using a dynamically formatted SQL query is safe here.",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR"
+    },
+    {
+      "rule": "java:S2119",
+      "component": "SonarQubePipeLine-ElOuahabiKarim:src/main/java/ma/tp/AtelierSast.java",
+      "line": 38,
+      "message": "Save and re-use this \"Random\".",
+      "type": "BUG",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule": "java:S4973",
+      "component": "SonarQubePipeLine-ElOuahabiKarim:src/main/java/ma/tp/AtelierSast.java",
+      "line": 42,
+      "message": "Strings and Boxed types should be compared using \"equals()\".",
+      "type": "BUG",
+      "severity": "MAJOR"
+    }
+  ],
+  "hotspots": []
+}
